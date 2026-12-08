@@ -20,7 +20,7 @@
 <div class="product-image"><img src="<?= h($product["image"]) ?>" alt="<?= h($product["name"]) ?>"></div>
 <div class="product-info"><small>GOODONE COLLECTION</small><h2><?= h(strtoupper($product["name"])) ?></h2>
 <p><?= h($product["description"]) ?></p><h3>₹<?= number_format((float)$product["price"], 2) ?></h3>
-<form action="add_to_cart.php" method="post"><input type="hidden" name="product_id" value="<?= (int)$product["id"] ?>"><button class="product-btn" type="submit">ADD TO CART →</button></form>
+<form action="add_to_cart.php" method="post"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"><input type="hidden" name="product_id" value="<?= (int)$product["id"] ?>"><button class="product-btn" type="submit">ADD TO CART →</button></form>
 </div></div>
 <?php endforeach; ?>
 </section>

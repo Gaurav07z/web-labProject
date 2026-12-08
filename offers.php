@@ -1,3 +1,4 @@
+<?php require_once "config/functions.php"; ?>
 <!doctype html>
 <html lang="en">
   <head>
@@ -56,7 +57,7 @@
             <td>₹7,999</td>
             <td>20%</td>
             <td>
-              <form action="add_to_cart.php" method="post"><input type="hidden" name="product_id" value="1"><button type="submit" class="product-btn">BUY NOW</button></form>
+              <form action="add_to_cart.php" method="post"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"><input type="hidden" name="product_id" value="1"><button type="submit" class="product-btn">BUY NOW</button></form>
             </td>
           </tr>
           <tr>
@@ -65,7 +66,7 @@
             <td>₹6,499</td>
             <td>18%</td>
             <td>
-              <form action="add_to_cart.php" method="post"><input type="hidden" name="product_id" value="2"><button type="submit" class="product-btn">BUY NOW</button></form>
+              <form action="add_to_cart.php" method="post"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"><input type="hidden" name="product_id" value="2"><button type="submit" class="product-btn">BUY NOW</button></form>
             </td>
           </tr>
           <tr>
@@ -74,7 +75,7 @@
             <td>₹8,999</td>
             <td>18%</td>
             <td>
-              <form action="add_to_cart.php" method="post"><input type="hidden" name="product_id" value="3"><button type="submit" class="product-btn">BUY NOW</button></form>
+              <form action="add_to_cart.php" method="post"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"><input type="hidden" name="product_id" value="3"><button type="submit" class="product-btn">BUY NOW</button></form>
             </td>
           </tr>
         </table>

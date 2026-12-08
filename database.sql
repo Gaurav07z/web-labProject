@@ -57,15 +57,6 @@ CREATE TABLE IF NOT EXISTS order_items (
  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL
 );
-CREATE TABLE IF NOT EXISTS contact_messages (
- id INT AUTO_INCREMENT PRIMARY KEY,
- name VARCHAR(120) NOT NULL,
- email VARCHAR(160) NOT NULL,
- phone VARCHAR(20),
- subject VARCHAR(120),
- message TEXT NOT NULL,
- created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
 INSERT INTO products (id,name,description,price,image) VALUES
 (1,'GoodOne Pro','Premium Wireless Headphones',7999,'images/1st-top-image.png'),
 (2,'GoodOne Air','Rose Gold Wireless Headphones',6499,'images/2nd-roseGold-image.png'),

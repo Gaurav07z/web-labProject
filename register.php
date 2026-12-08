@@ -1,6 +1,5 @@
 <?php
-require_once "config/database.php";
-require_once "config/session.php";
+require_once "config/functions.php";
 $error = "";
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     verifyCsrf();

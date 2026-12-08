@@ -3,7 +3,7 @@ require_once "config/functions.php";
 if($_SERVER["REQUEST_METHOD"]!=="POST"){header("Location: checkout.php");exit;}
 verifyCsrf();$cart=getCartDetails($pdo);if(!$cart["items"])exit("Your cart is empty.");
 $name=trim($_POST["name"]??"");$email=trim($_POST["email"]??"");$phone=trim($_POST["phone"]??"");$city=trim($_POST["city"]??"");$address=trim($_POST["address"]??"");$pin=trim($_POST["pin"]??"");$payment=$_POST["payment"]??"";
-if(!$name||!filter_var($email,FILTER_VALIDATE_EMAIL)||!$phone||!$city||!$address||!preg_match('/^[0-9]{6}$/',$pin)||$payment!=="cod")exit("Please enter valid details.");
+if(!$name||!filter_var($email,FILTER_VALIDATE_EMAIL)||!$phone||!$city||!$address||!preg_match('/^[0-9]{6}$/',$pin)||!in_array($payment,["cod"],true))exit("Please enter valid details.");
 $orderNo="GO-".date("Ymd")."-".strtoupper(bin2hex(random_bytes(3)));
 try{$pdo->beginTransaction();
 $s=$pdo->prepare("INSERT INTO orders(order_number,user_id,customer_name,email,phone,city,address,pin,payment_method,subtotal,delivery,total) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)");

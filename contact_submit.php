@@ -1,11 +1,12 @@
 <?php
-require_once "config/database.php";
+require_once "config/functions.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: contact.php");
     exit;
 }
 
+verifyCsrf();
 $name = trim($_POST["name"] ?? "");
 $email = trim($_POST["email"] ?? "");
 $phone = trim($_POST["phone"] ?? "");

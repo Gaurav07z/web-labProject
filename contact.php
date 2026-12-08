@@ -20,7 +20,7 @@
           CONTACT<br />
           GOODONE
         </h1>
-        <form action="contact_submit.php" method="post">
+        <form action="contact_submit.php" method="post"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>">
           <!-- ROW 1 -->
           <div class="contact-grid">
             <div class="contact-field">

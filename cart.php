@@ -8,11 +8,11 @@
 <div class="cart-item"><div class="cart-product"><img src="<?= h($item["image"]) ?>" alt="<?= h($item["name"]) ?>">
 <div><h3><?= h($item["name"]) ?></h3><p><?= h($item["description"]) ?></p><strong>₹<?= number_format((float)$item["price"], 2) ?></strong></div></div>
 <div class="cart-controls">
-<form action="update_cart.php" method="post"><input type="hidden" name="product_id" value="<?= (int)$item["id"] ?>"><button name="action" value="decrease">−</button></form>
+<form action="update_cart.php" method="post"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"><input type="hidden" name="product_id" value="<?= (int)$item["id"] ?>"><button name="action" value="decrease">−</button></form>
 <span><?= (int)$item["quantity"] ?></span>
-<form action="update_cart.php" method="post"><input type="hidden" name="product_id" value="<?= (int)$item["id"] ?>"><button name="action" value="increase">+</button></form>
+<form action="update_cart.php" method="post"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"><input type="hidden" name="product_id" value="<?= (int)$item["id"] ?>"><button name="action" value="increase">+</button></form>
 </div><div class="cart-price">₹<?= number_format((float)$item["line_total"], 2) ?></div>
-<form action="update_cart.php" method="post"><input type="hidden" name="product_id" value="<?= (int)$item["id"] ?>"><button name="action" value="remove">Remove</button></form>
+<form action="update_cart.php" method="post"><input type="hidden" name="csrf_token" value="<?= h(csrfToken()) ?>"><input type="hidden" name="product_id" value="<?= (int)$item["id"] ?>"><button name="action" value="remove">Remove</button></form>
 </div>
 <?php endforeach; ?>
 <div class="cart-summary"><div class="summary-row"><span>Subtotal</span><span>₹<?= number_format($cart["subtotal"], 2) ?></span></div>
